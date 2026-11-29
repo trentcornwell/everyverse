@@ -1,8 +1,16 @@
 {
   "source": "youtube",
   "channelId": "UCODWmDl_U6I_XQbSKwOZzyw",
-  "syncedAt": "2026-11-28T17:55:51.962Z",
+  "syncedAt": "2026-11-29T18:29:05.638Z",
   "sermons": [
+    {
+      "id": "6ZurnWhuCUE",
+      "title": "As For Me, As For The",
+      "description": "",
+      "publishedAt": "2026-11-29T16:48:53Z",
+      "durationSeconds": 0,
+      "url": "https://www.youtube.com/watch?v=6ZurnWhuCUE"
+    },
     {
       "id": "a_MLI8zS6BQ",
       "title": "Pie & Praise Night",
