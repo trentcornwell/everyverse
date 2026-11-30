@@ -1,8 +1,32 @@
 {
   "source": "sermonaudio",
   "broadcasterID": "visionbaptist",
-  "syncedAt": "2026-11-29T18:42:46.535Z",
+  "syncedAt": "2026-11-30T23:25:38.069Z",
   "sermons": [
+    {
+      "id": "1130261550101186",
+      "title": "Recalibrate the Lord's Supper",
+      "description": "Luke 22:14-18",
+      "publishedAt": "2026-11-29",
+      "durationSeconds": 1098,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=1130261550101186",
+      "speaker": "Gregory Keelen",
+      "book": "Luke",
+      "chapter": 22,
+      "serviceType": "Sunday PM"
+    },
+    {
+      "id": "113026154135643",
+      "title": "As for Me, As for Thee",
+      "description": "Genesis 17:4-27",
+      "publishedAt": "2026-11-29",
+      "durationSeconds": 2412,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=113026154135643",
+      "speaker": "Trent Cornwell",
+      "book": "Genesis",
+      "chapter": 17,
+      "serviceType": "Sunday AM"
+    },
     {
       "id": "1125261949574291",
       "title": "Grateful to Whom?",
