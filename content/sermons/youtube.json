@@ -1,8 +1,16 @@
 {
   "source": "youtube",
   "channelId": "UCODWmDl_U6I_XQbSKwOZzyw",
-  "syncedAt": "2026-12-02T07:32:03.658Z",
+  "syncedAt": "2026-12-03T12:15:51.772Z",
   "sermons": [
+    {
+      "id": "bs7rNxbeKvI",
+      "title": "Awana Grand Prix 12/2/2026",
+      "description": "",
+      "publishedAt": "2026-12-03T01:11:07Z",
+      "durationSeconds": 4209,
+      "url": "https://www.youtube.com/watch?v=bs7rNxbeKvI"
+    },
     {
       "id": "nqtdbnyGOts",
       "title": "Recalibrate the Lord's Supper - Luke 22:14-18",
