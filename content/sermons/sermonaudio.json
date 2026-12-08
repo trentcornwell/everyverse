@@ -1,8 +1,32 @@
 {
   "source": "sermonaudio",
   "broadcasterID": "visionbaptist",
-  "syncedAt": "2026-12-07T23:50:32.458Z",
+  "syncedAt": "2026-12-08T21:57:20.885Z",
   "sermons": [
+    {
+      "id": "128261914536554",
+      "title": "Celebrate it Big",
+      "description": "John 1:1-5",
+      "publishedAt": "2026-12-06",
+      "durationSeconds": 1364,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=128261914536554",
+      "speaker": "Trent Cornwell",
+      "book": "John",
+      "chapter": 1,
+      "serviceType": "Sunday PM"
+    },
+    {
+      "id": "12826185967668",
+      "title": "Fulness of Time - The First..",
+      "description": "Galatians 4:4-5",
+      "publishedAt": "2026-12-06",
+      "durationSeconds": 2573,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=12826185967668",
+      "speaker": "Trent Cornwell",
+      "book": "Galatians",
+      "chapter": 4,
+      "serviceType": "Sunday AM"
+    },
     {
       "id": "1130261550101186",
       "title": "Recalibrate the Lord's Supper",
