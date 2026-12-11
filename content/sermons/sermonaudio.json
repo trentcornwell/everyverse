@@ -1,8 +1,18 @@
 {
   "source": "sermonaudio",
   "broadcasterID": "visionbaptist",
-  "syncedAt": "2026-12-10T00:54:51.963Z",
+  "syncedAt": "2026-12-11T03:30:42.969Z",
   "sermons": [
+    {
+      "id": "121026152767231",
+      "title": "Guilt | Sorrow | Forgiveness..",
+      "description": "",
+      "publishedAt": "2026-12-09",
+      "durationSeconds": 2405,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=121026152767231",
+      "speaker": "Beau Carpenter",
+      "serviceType": "Wednesday"
+    },
     {
       "id": "128261914536554",
       "title": "Celebrate it Big",
