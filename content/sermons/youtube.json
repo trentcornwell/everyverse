@@ -1,8 +1,24 @@
 {
   "source": "youtube",
   "channelId": "UCODWmDl_U6I_XQbSKwOZzyw",
-  "syncedAt": "2026-12-13T01:46:59.302Z",
+  "syncedAt": "2026-12-14T01:32:37.453Z",
   "sermons": [
+    {
+      "id": "gLn0yHOrmC4",
+      "title": "Wise Men Still Worship",
+      "description": "",
+      "publishedAt": "2026-12-13T23:04:10Z",
+      "durationSeconds": 3987,
+      "url": "https://www.youtube.com/watch?v=gLn0yHOrmC4"
+    },
+    {
+      "id": "A_qo3yP6X9g",
+      "title": "Guilt | Sorrow | Forgiveness",
+      "description": "",
+      "publishedAt": "2026-12-13T16:45:44Z",
+      "durationSeconds": 4820,
+      "url": "https://www.youtube.com/watch?v=A_qo3yP6X9g"
+    },
     {
       "id": "HmrWVsP8GgU",
       "title": "Guilt | Sorrow | Forgiveness (Part 1 of 2) - I Am Guilty",
