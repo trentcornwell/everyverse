@@ -1,8 +1,40 @@
 {
   "source": "substack",
   "feedUrl": "https://trentoncornwell.substack.com/feed",
-  "syncedAt": "2026-11-25T20:10:09.504Z",
+  "syncedAt": "2026-12-15T07:56:42.254Z",
   "articles": [
+    {
+      "title": "When the Promise Looked Lost",
+      "excerpt": "Four dark chapters and a Christmas that was never in danger",
+      "url": "https://trentoncornwell.substack.com/p/when-the-promise-looked-lost",
+      "publishedAt": "2026-12-12T10:18:42.000Z",
+      "author": "Trenton Cornwell",
+      "imageUrl": "https://substackcdn.com/image/fetch/$s_!p1DR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcb43e4fe-3789-433f-8a0f-8d4aa00e09a9_1672x941.png"
+    },
+    {
+      "title": "Celebrate It Big!",
+      "excerpt": "Ten Reasons the Incarnation Matters Greatly",
+      "url": "https://trentoncornwell.substack.com/p/celebrate-it-big",
+      "publishedAt": "2026-12-07T11:22:31.000Z",
+      "author": "Trenton Cornwell",
+      "imageUrl": "https://substack-post-media.s3.amazonaws.com/public/images/042ac576-5dae-4486-866a-b86f0525b426_1672x941.png"
+    },
+    {
+      "title": "Why a Baby?",
+      "excerpt": "Christmas didn't start in Bethlehem. It started with a sentence passed on a snake.",
+      "url": "https://trentoncornwell.substack.com/p/why-it-had-to-be-a-baby",
+      "publishedAt": "2026-12-05T11:49:54.000Z",
+      "author": "Trenton Cornwell",
+      "imageUrl": "https://substack-post-media.s3.amazonaws.com/public/images/077e7fa8-c822-4ac0-beaf-96bb3467b24c_1320x743.jpeg"
+    },
+    {
+      "title": "As for Me, As for Thee",
+      "excerpt": "Circumcision, Genesis 17, and the wisdom of a God who keeps His promises",
+      "url": "https://trentoncornwell.substack.com/p/signed-sealed-delivered",
+      "publishedAt": "2026-11-28T11:15:31.000Z",
+      "author": "Trenton Cornwell",
+      "imageUrl": "https://substack-post-media.s3.amazonaws.com/public/images/bcfb9acb-11a6-48f5-a9cc-e0208cef0767_1320x743.jpeg"
+    },
     {
       "title": "I Am Mephibosheth",
       "excerpt": "The kindness of God and the seat I never earned",
@@ -130,38 +162,6 @@
       "publishedAt": "2026-05-15T11:02:40.000Z",
       "author": "Trenton Cornwell",
       "imageUrl": "https://substackcdn.com/image/fetch/$s_!zixX!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9f0e0753-5452-4f30-86b5-844a7987925c_1534x800.jpeg"
-    },
-    {
-      "title": "A Mother's Story",
-      "excerpt": "What the gospel actually to those who are willing to pour out their lives in worship to Him.",
-      "url": "https://trentoncornwell.substack.com/p/a-mothers-story",
-      "publishedAt": "2026-05-09T16:13:55.000Z",
-      "author": "Trenton Cornwell",
-      "imageUrl": "https://api.substack.com/feed/podcast/197021768/193d456935a327f48682a458e9b32da5.mp3"
-    },
-    {
-      "title": "The Sender #2: The Burden of Proof Is on You",
-      "excerpt": "Missionaries come to our churches to explain why they should get to go. We should be just as ready to explain why we get to stay.",
-      "url": "https://trentoncornwell.substack.com/p/the-sender-2-the-burden-of-proof",
-      "publishedAt": "2026-05-08T11:00:38.000Z",
-      "author": "Trenton Cornwell",
-      "imageUrl": "https://substackcdn.com/image/fetch/$s_!BUKL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e5395f9-7f22-4988-bd07-d49de59605d8_1000x662.jpeg"
-    },
-    {
-      "title": "The Chapter I Would Not Have Written but Would Not Remove",
-      "excerpt": "Lessons I learned as a teenager when my life went off script.",
-      "url": "https://trentoncornwell.substack.com/p/the-chapter-i-would-not-have-written",
-      "publishedAt": "2026-05-04T20:44:24.000Z",
-      "author": "Trenton Cornwell",
-      "imageUrl": "https://substackcdn.com/image/fetch/$s_!GOBs!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd7a8e8e7-e674-4087-a16f-796ffdf37cca_1536x1024.png"
-    },
-    {
-      "title": "The Senders #1: Our Default Setting",
-      "excerpt": "Before you can be a faithful sender, you have to wrestle honestly with the fact that go is not optional.",
-      "url": "https://trentoncornwell.substack.com/p/the-senders-1-our-default-setting",
-      "publishedAt": "2026-05-01T11:03:19.000Z",
-      "author": "Trenton Cornwell",
-      "imageUrl": "https://substackcdn.com/image/fetch/$s_!MLjC!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa2c33494-3b65-4076-8599-886c39379eee_1600x800.png"
     }
   ]
 }
