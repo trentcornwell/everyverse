@@ -1,8 +1,32 @@
 {
   "source": "sermonaudio",
   "broadcasterID": "visionbaptist",
-  "syncedAt": "2026-12-15T07:41:03.814Z",
+  "syncedAt": "2026-12-16T04:45:34.246Z",
   "sermons": [
+    {
+      "id": "1215261854302652",
+      "title": "Wisemen Still Worship",
+      "description": "Matthew 2:1-12",
+      "publishedAt": "2026-12-13",
+      "durationSeconds": 2083,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=1215261854302652",
+      "speaker": "Trent Cornwell",
+      "book": "Matthew",
+      "chapter": 2,
+      "serviceType": "Sunday PM"
+    },
+    {
+      "id": "1215261850546948",
+      "title": "Fulness of Time - Christmas",
+      "description": "Galatians 4:4-5",
+      "publishedAt": "2026-12-13",
+      "durationSeconds": 2204,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=1215261850546948",
+      "speaker": "Trent Cornwell",
+      "book": "Galatians",
+      "chapter": 4,
+      "serviceType": "Sunday AM"
+    },
     {
       "id": "121026152767231",
       "title": "Guilt | Sorrow | Forgiveness..",
