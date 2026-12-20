@@ -1,8 +1,16 @@
 {
   "source": "youtube",
   "channelId": "UCODWmDl_U6I_XQbSKwOZzyw",
-  "syncedAt": "2026-12-19T15:20:35.192Z",
+  "syncedAt": "2026-12-20T15:32:01.529Z",
   "sermons": [
+    {
+      "id": "joNwHuu5c6w",
+      "title": "Wise Men Still Worship",
+      "description": "",
+      "publishedAt": "2026-12-20T15:19:22Z",
+      "durationSeconds": 0,
+      "url": "https://www.youtube.com/watch?v=joNwHuu5c6w"
+    },
     {
       "id": "gLn0yHOrmC4",
       "title": "Wisemen Still Worship - Matthew 2:1-12",
