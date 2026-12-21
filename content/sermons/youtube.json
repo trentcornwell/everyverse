@@ -1,14 +1,22 @@
 {
   "source": "youtube",
   "channelId": "UCODWmDl_U6I_XQbSKwOZzyw",
-  "syncedAt": "2026-12-20T15:32:01.529Z",
+  "syncedAt": "2026-12-21T19:39:26.494Z",
   "sermons": [
+    {
+      "id": "9Us5m4PeW1Y",
+      "title": "Good News Christmas Play",
+      "description": "",
+      "publishedAt": "2026-12-21T10:58:54Z",
+      "durationSeconds": 2543,
+      "url": "https://www.youtube.com/watch?v=9Us5m4PeW1Y"
+    },
     {
       "id": "joNwHuu5c6w",
       "title": "Wise Men Still Worship",
       "description": "",
-      "publishedAt": "2026-12-20T15:19:22Z",
-      "durationSeconds": 0,
+      "publishedAt": "2026-12-21T04:49:15Z",
+      "durationSeconds": 4974,
       "url": "https://www.youtube.com/watch?v=joNwHuu5c6w"
     },
     {
