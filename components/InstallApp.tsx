@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -19,21 +20,12 @@ export default function InstallApp({ variant = "menu" }: { variant?: "menu" | "b
     setStandalone(window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true);
     setIsIOS(/iphone|ipad|ipod/i.test(nav.userAgent) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1));
     setCanPrompt(Boolean(window.__evInstallPrompt));
-    if ("serviceWorker" in nav) {
-      nav.serviceWorker.register("/sw.js").catch(() => {});
-    }
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      window.__evInstallPrompt = e as PromptEvent;
-      setCanPrompt(true);
-    };
+    if ("serviceWorker" in nav) nav.serviceWorker.register("/sw.js").catch(() => {});
+    const onPrompt = (e: Event) => { e.preventDefault(); window.__evInstallPrompt = e as PromptEvent; setCanPrompt(true); };
     const onInstalled = () => { setStandalone(true); window.__evInstallPrompt = undefined; };
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
+    return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled); };
   }, []);
 
   if (standalone) return null;
@@ -54,16 +46,10 @@ export default function InstallApp({ variant = "menu" }: { variant?: "menu" | "b
   const label = canPrompt || !isIOS ? "Install App" : "Save to Home Screen";
   return (
     <>
-      <button
-        type="button"
-        onClick={handleClick}
-        className={variant === "bar"
-          ? "flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-base font-semibold text-white"
-          : "fleflex flex-none whitespace-nowrap x min-h-[52px] w-full items-center gap-2 rounded-lg px-3 text-left text-base font-medium text-accent hover:bg-canvas-panel lg:min-h-[48px] lg:w-auto lg:px-3 lg:text-sm"}
-      >
+      <button type="button" onClick={handleClick} className={variant === "bar" ? "flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-base font-semibold text-white" : "flex min-h-[52px] w-full flex-none items-center gap-2 whitespace-nowrap rounded-lg px-3 text-left text-base font-medium text-accent hover:bg-canvas-panel lg:min-h-[48px] lg:w-auto lg:text-sm"}>
         <span aria-hidden>⬇</span> {label}
       </button>
-      {showHelp && (
+      {showHelp && createPortal(
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label="Save EveryVerse to your home screen">
           <div className="w-full max-w-md rounded-2xl bg-canvas p-6 text-ink shadow-xl">
             <h2 className="text-xl font-bold">Save EveryVerse to your home screen</h2>
@@ -82,7 +68,8 @@ export default function InstallApp({ variant = "menu" }: { variant?: "menu" | "b
             )}
             <button type="button" onClick={() => setShowHelp(false)} className="mt-6 flex min-h-[52px] w-full items-center justify-center rounded-lg bg-accent px-4 text-base font-semibold text-white">Got it</button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
