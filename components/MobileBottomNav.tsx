@@ -24,6 +24,7 @@ export default function MobileBottomNav() {
           <p className="mb-2 text-base font-semibold text-ink">Jump to a passage</p>
           <SearchBar />
           <Link href="/sermons" className="mt-2 flex min-h-[48px] items-center text-base font-medium text-accent">Search sermons by passage, topic, or date →</Link>
+          <InstallApp variant="bar" />
         </div>
       )}
       <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-canvas-border bg-canvas/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
@@ -38,4 +39,5 @@ export default function MobileBottomNav() {
       </nav>
     </>
   );
-}
+}}
+import InstallApp from "./InstallApp";
