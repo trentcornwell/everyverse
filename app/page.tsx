@@ -15,11 +15,13 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function HomePage() {
+export const revalidate = 21600;
+
+export default async function HomePage() {
   const latestSermon = getLatestSundayMorningSermon();
   const sermonImageUrl = latestSermon ? getSermonImageUrl(latestSermon) : undefined;
   const sermonOverview = latestSermon ? getSermonOverview(latestSermon) : undefined;
-  const [article] = getFeaturedArticles(1);
+  const articles = await getFeaturedArticles(3);
 
   return (
     <>
@@ -132,29 +134,34 @@ export default function HomePage() {
               </a>
             </div>
 
-            {article && (
+            {articles.length > 0 && (
               <div>
                 <h2 className="font-display text-xl uppercase tracking-wide text-ink">
-                  Featured Article
+                  Featured Articles
                 </h2>
-                <a
-                  href={article.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 block rounded-lg border border-canvas-border bg-canvas-elevated p-4 transition hover:border-accent/50"
-                >
-                  <p className="line-clamp-2 font-serif font-semibold text-ink">
-                    {article.title}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {formatDate(article.publishedAt)}
-                  </p>
-                  {article.excerpt && (
-                    <p className="mt-2 line-clamp-3 text-sm text-slate-600">
-                      {article.excerpt}
-                    </p>
-                  )}
-                </a>
+                <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gold">
+                  The Word from a Friend
+                </p>
+                <div className="mt-4 space-y-3">
+                  {articles.map((article) => (
+                    <a
+                      key={article.url}
+                      href={article.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-lg border border-canvas-border bg-canvas-elevated p-4 transition hover:border-accent/50"
+                    >
+                      {article.imageUrl && (
+                        <img src={article.imageUrl} alt="" className="mb-3 aspect-video w-full rounded-md object-cover" />
+                      )}
+                      <p className="line-clamp-2 font-serif font-semibold text-ink">{article.title}</p>
+                      <p className="mt-1 text-xs text-slate-500">{formatDate(article.publishedAt)}</p>
+                      {article.excerpt && (
+                        <p className="mt-2 line-clamp-3 text-sm text-slate-600">{article.excerpt}</p>
+                      )}
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
           </div>
