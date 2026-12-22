@@ -51,7 +51,7 @@ export default function InstallApp({ variant = "menu" }: { variant?: "menu" | "b
     setShowHelp(true);
   }
 
-  const label = canPrompt ? "Install App" : "Save to Home Screen";
+  const label = canPrompt || !isIOS ? "Install App" : "Save to Home Screen";
   return (
     <>
       <button
@@ -59,7 +59,7 @@ export default function InstallApp({ variant = "menu" }: { variant?: "menu" | "b
         onClick={handleClick}
         className={variant === "bar"
           ? "flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-base font-semibold text-white"
-          : "flex min-h-[52px] w-full items-center gap-2 rounded-lg px-3 text-left text-base font-medium text-accent hover:bg-canvas-panel lg:min-h-[48px] lg:w-auto lg:px-3 lg:text-sm"}
+          : "fleflex flex-none whitespace-nowrap x min-h-[52px] w-full items-center gap-2 rounded-lg px-3 text-left text-base font-medium text-accent hover:bg-canvas-panel lg:min-h-[48px] lg:w-auto lg:px-3 lg:text-sm"}
       >
         <span aria-hidden>⬇</span> {label}
       </button>
