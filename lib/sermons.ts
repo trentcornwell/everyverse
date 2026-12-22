@@ -37,6 +37,7 @@ export interface Sermon {
   // Logos series cover art (e.g. the "Book of Genesis" series graphic),
   // when this sermon belongs to a series that has custom cover art.
   seriesCoverImageUrl?: string;
+  sermonCoverImageUrl?: string;
   // True for manually-preserved sermons whose original source page has
   // since been deleted upstream -- `url` is only kept for reference, it
   // 404s, so it shouldn't be rendered as a clickable link.
@@ -173,7 +174,21 @@ export function getLogosAccountImageUrl(): string | undefined {
 // available (e.g. the "Book of Genesis" series graphic), falling back to
 // the church's general account avatar otherwise.
 export function getSermonImageUrl(sermon: Sermon): string | undefined {
-  return sermon.seriesCoverImageUrl ?? getLogosAccountImageUrl();
+  if (sermon.sermonCoverImageUrl) return sermon.sermonCoverImageUrl;
+  if (sermon.seriesCoverImageUrl) return sermon.seriesCoverImageUrl;
+
+  // Latest sermon often comes from YouTube/SermonAudio. Borrow artwork from
+  // matching Logos sermon: same passage, or overlapping title, within window.
+  const words = new Set(sermon.title.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
+  const match = getAllSermons().find((candidate) => {
+    if (candidate.source !== "logos") return false;
+    if (!candidate.sermonCoverImageUrl && !candidate.seriesCoverImageUrl) return false;
+    if (Math.abs(new Date(candidate.publishedAt).getTime() - new Date(sermon.publishedAt).getTime()) > SAME_SERMON_WINDOW_MS) return false;
+    if (sermon.book && sermon.chapter && candidate.book === sermon.book && candidate.chapter === sermon.chapter) return true;
+    const overlap = candidate.title.toLowerCase().split(/[^a-z0-9]+/).filter((w) => words.has(w)).length;
+    return overlap >= 2;
+  });
+  return match?.sermonCoverImageUrl ?? match?.seriesCoverImageUrl ?? getLogosAccountImageUrl();
 }
 
 function truncate(text: string, maxLen = 220): string {
