@@ -78,7 +78,10 @@ async function fetchState(url) {
     throw new Error(`Could not find end of __INITIAL_STATE__ JSON in ${url}`);
   }
 
-  return JSON.parse(html.slice(jsonStart, endIdx));
+// Logos sometimes emits bare `undefined` values (e.g. "coverUrl":undefined),
+  // which is not valid JSON. Normalize those to null before parsing.
+  const jsonText = html.slice(jsonStart, endIdx).replace(/:undefined(?=[,}])/g, ":null");
+  return JSON.parse(jsonText);
 }
 
 async function getProfileState() {
