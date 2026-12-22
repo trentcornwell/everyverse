@@ -220,7 +220,7 @@ function loadDescriptionOverrides(): Record<string, string> {
 // to the source's own description for sources without notes. Logos' own
 // `description` is just a bare passage reference (e.g. "Genesis 6:1-5"),
 // not a real summary, so it's skipped there.
-export function getSermonOverview(sermon: Sermon): string | undefined {
+function getSermonOverviewFallback(sermon: Sermon): string | undefined {
   const override = loadDescriptionOverrides()[sermon.id];
   if (override) return override;
 
@@ -256,4 +256,209 @@ export function getChaptersWithSermons(): Set<string> {
     }
   }
   return keys;
+}
+
+// Short featured-sermon description, derived from the sermon's outline.
+// The featured sermon is usually the YouTube upload, which carries only a
+// generic service description, while its outline lives in the matching
+// Logos sermon (notesText/notesHtml). So: find that outline, pull its
+// "Big Idea" and main points, and compose a 1-2 sentence description of
+// at most ~180 characters. Only when no outline can be found/extracted
+// do we fall back to the existing overview (override / notes opening /
+// source description), shortened the same way.
+const MAX_OVERVIEW_CHARS = 180;
+
+function cleanOverviewText(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[*_`#>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function shortenOverview(value: string): string {
+  const text = cleanOverviewText(value);
+  if (text.length <= MAX_OVERVIEW_CHARS) return text;
+  const cut = text.slice(0, MAX_OVERVIEW_CHARS - 1);
+  const boundary = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf(" "));
+  return `${cut.slice(0, boundary > 80 ? boundary : cut.length).trim()}…`;
+}
+
+function normalizeSermonTitle(value: string): string {
+  return cleanOverviewText(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+// The sermon whose outline describes this one: itself when it has notes,
+// otherwise the best-matching sermon with notes. A title contained in
+// the featured title ("Christmas Present" inside "CHRISTMAS PRESENT |
+// FULNESS OF TIME") is the strongest signal, then the featured passage
+// appearing at the head of the outline, then same book/chapter nearby.
+// Book/chapter alone is not enough: an outline's detected passage can
+// differ from the passage actually preached.
+function findOutlineSermon(sermon: Sermon): Sermon | undefined {
+  if (sermon.notesText || sermon.notesHtml) return sermon;
+  const sermonTitle = normalizeSermonTitle(sermon.title);
+  const passagePrefix =
+    sermon.book && sermon.chapter
+      ? `${sermon.book.replace(/-/g, " ")} ${sermon.chapter}:`.toLowerCase()
+      : undefined;
+  let best: Sermon | undefined;
+  let bestScore = 0;
+  for (const candidate of getAllSermons()) {
+    if (candidate.id === sermon.id) continue;
+    if (!candidate.notesText && !candidate.notesHtml) continue;
+    const daysApart =
+      Math.abs(
+        Date.parse(candidate.publishedAt) - Date.parse(sermon.publishedAt)
+      ) / 86_400_000;
+    if (!Number.isFinite(daysApart) || daysApart > 45) continue;
+    const candidateTitle = normalizeSermonTitle(candidate.title);
+    let score = 0;
+    if (
+      candidateTitle.length >= 8 &&
+      (sermonTitle.includes(candidateTitle) ||
+        candidateTitle.includes(sermonTitle))
+    ) {
+      score = Math.max(score, 100 - daysApart);
+    }
+    const outlineHead = cleanOverviewText(
+      candidate.notesText ?? candidate.notesHtml ?? ""
+    )
+      .slice(0, 1500)
+      .toLowerCase();
+    if (passagePrefix && daysApart <= 7 && outlineHead.includes(passagePrefix)) {
+      score = Math.max(score, 80 - daysApart);
+    }
+    if (
+      sermon.book &&
+      candidate.book === sermon.book &&
+      candidate.chapter === sermon.chapter &&
+      daysApart <= 3
+    ) {
+      score = Math.max(score, 60 - daysApart);
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = candidate;
+    }
+  }
+  return best;
+}
+
+function outlineLines(sermon: Sermon): string[] {
+  const raw =
+    sermon.notesText ??
+    (sermon.notesHtml ?? "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(p|h\d|li|div)>/gi, "\n");
+  return raw.split(/\r?\n/).map(cleanOverviewText).filter(Boolean);
+}
+
+function extractBigIdea(lines: string[]): string | undefined {
+  for (let i = 0; i < lines.length; i++) {
+    const match = lines[i].match(/^big idea\s*[:\-]?\s*(.*)$/i);
+    if (!match) continue;
+    const value = match[1].trim() || lines[i + 1] || "";
+    if (!value) continue;
+    // First sentence only, so quoted verse text after it is dropped.
+    const firstSentence = value.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? value;
+    return cleanOverviewText(firstSentence);
+  }
+  return undefined;
+}
+
+function cleanMainPoint(value: string): string {
+  return cleanOverviewText(value)
+    .replace(/^(?:I{1,3}|IV|V|VI{0,3}|IX|X)\.\s+/, "")
+    .replace(/\s*\([^)]*\d+:\d+[^)]*\)\s*$/, "")
+    .trim();
+}
+
+function extractMainPoints(sermon: Sermon, lines: string[]): string[] {
+  const points: string[] = [];
+  const add = (raw: string) => {
+    const point = cleanMainPoint(raw);
+    if (
+      point.length >= 3 &&
+      point.length <= 80 &&
+      !/^(scripture reading|introduction|conclusion|text|big idea)\b/i.test(point) &&
+      !points.includes(point)
+    ) {
+      points.push(point);
+    }
+  };
+  for (const line of lines) {
+    if (/^(?:I{1,3}|IV|V|VI{0,3}|IX|X)\.\s+/.test(line)) add(line);
+  }
+  if (points.length === 0 && sermon.notesHtml) {
+    const headingPattern = /<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi;
+    let heading: RegExpExecArray | null;
+    while ((heading = headingPattern.exec(sermon.notesHtml)) !== null) {
+      add(heading[1]);
+    }
+  }
+  return points.slice(0, 4);
+}
+
+function joinMainPoints(points: string[]): string {
+  const cleaned = points.map((point) => {
+    const withoutTerminal = point.replace(/[?.!]+$/, "").trim();
+    return /^(who|what|when|where|why|how)\b/i.test(withoutTerminal)
+      ? withoutTerminal.charAt(0).toLowerCase() + withoutTerminal.slice(1)
+      : withoutTerminal;
+  });
+  if (cleaned.length <= 1) return cleaned[0] ?? "";
+  if (cleaned.length === 2) return `${cleaned[0]} and ${cleaned[1]}`;
+  return `${cleaned.slice(0, -1).join(", ")}, and ${cleaned[cleaned.length - 1]}`;
+}
+
+function ensureSentence(value: string): string {
+  const text = cleanOverviewText(value);
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+}
+
+function getOutlineDescription(sermon: Sermon): string | undefined {
+  const outline = findOutlineSermon(sermon);
+  if (!outline) return undefined;
+  const lines = outlineLines(outline);
+  const bigIdea = extractBigIdea(lines);
+  const selected = extractMainPoints(outline, lines);
+  while (selected.length > 0) {
+    const text = bigIdea
+      ? `${ensureSentence(bigIdea)} The outline traces ${joinMainPoints(selected)}.`
+      : `This sermon explores ${joinMainPoints(selected)}.`;
+    if (text.length <= MAX_OVERVIEW_CHARS) return text;
+    selected.pop();
+  }
+  return bigIdea ? shortenOverview(ensureSentence(bigIdea)) : undefined;
+}
+
+export function getSermonOverview(sermon: Sermon): string | undefined {
+  const outlineDescription = getOutlineDescription(sermon);
+  if (outlineDescription) return outlineDescription;
+  const fallback = getSermonOverviewFallback(sermon);
+  if (!fallback) return undefined;
+  const sentences =
+    cleanOverviewText(fallback).match(/[^.!?]+[.!?]+/g) ?? [
+      cleanOverviewText(fallback),
+    ];
+  const meaningful = sentences
+    .map((sentence) => sentence.trim())
+    .filter(
+      (sentence) =>
+        sentence &&
+        !/(sunday (morning|evening) service at|join us|visit us|\b\d+\s+\w+\s+(road|rd|street|st|avenue|ave)\b)/i.test(
+          sentence
+        )
+    );
+  return shortenOverview(meaningful.join(" ") || fallback);
 }
