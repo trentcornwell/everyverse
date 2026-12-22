@@ -579,3 +579,10 @@ function toOutlineClause(point: string): string {
   }
   return clauseWords([wh, ...words.slice(1)]);
 }
+
+// Main outline points for a sermon page, from its own or matching outline.
+export function getSermonOutlinePoints(sermon: Sermon): string[] {
+  const outline = findOutlineSermon(sermon);
+  if (!outline) return [];
+  return extractMainPoints(outline, outlineLines(outline));
+}
