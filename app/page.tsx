@@ -4,7 +4,7 @@ import {
   getSermonImageUrl,
   getSermonOverview,
 } from "@/lib/sermons";
-import { getFeaturedArticles } from "@/lib/articles";
+import { getFeaturedArticles } from "@/lib/articles"; import { ContinueReadingButton, CountryOfWeekCard, ReadingPlanCard, VerseOfDayCard } from "@/components/HomeCards";
 import { formatDuration, getSermonHref } from "@/lib/sermon-format";
 
 function formatDate(iso: string): string {
@@ -40,7 +40,7 @@ export default async function HomePage() {
             chapter to start reading. We will provide resources as we are
             able.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"><ContinueReadingButton />
             <Link
               href="/bible"
               className="rounded-md bg-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-accent-hover"
@@ -51,7 +51,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {latestSermon && (
+      <section className="border-b border-canvas-border"><div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 px-6 py-10 md:grid-cols-3"><VerseOfDayCard /><CountryOfWeekCard /><ReadingPlanCard /></div></section>{latestSermon && (
         <section className="border-b border-canvas-border">
           <div className="mx-auto max-w-5xl px-6 py-14">
             <p className="font-serif text-xs uppercase tracking-[0.2em] text-gold">
@@ -122,7 +122,7 @@ export default async function HomePage() {
                 Foundations is a bible-centered discipleship curriculum that
                 can be used on your own, with a partner, or a small group.
                 Use the materials, share the materials, go at your own pace,
-                no login required.
+                no login required.</p><div className="mx-auto mt-4 max-w-md rounded-lg border border-canvas-border bg-canvas p-4 text-left sm:mx-0"><p className="text-xs font-semibold uppercase tracking-wider text-gold">First Lesson Preview</p><p className="mt-1 font-serif font-semibold text-ink">Lesson 1: God the Father</p><p className="mt-1 text-sm text-slate-600">Begin with who God is: the Father, Creator of heaven and earth, and the foundation for every lesson that follows.</p><a href="https://baptistfoundations.com/materials/foundations-1/1-1" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-accent hover:underline">Start Lesson 1 &rarr;</a></div><p className="hidden">
               </p>
               <a
                 href="https://baptistfoundations.com"
@@ -149,7 +149,7 @@ export default async function HomePage() {
                         <a href={article.url} target="_blank" rel="noopener noreferrer" className="font-serif font-semibold text-ink hover:text-accent">
                           {article.title}
                         </a>
-                        <p className="mt-1 text-xs text-slate-500">{formatDate(article.publishedAt)}</p>
+                        {article.excerpt && (<p className="mt-1 line-clamp-1 text-sm text-slate-600">{article.excerpt.replace(/<[^>]*>/g, "").replace(/&[^;]+;/g, " ").trim().slice(0, 140)}{article.excerpt.length > 140 ? "…" : ""}</p>)}<p className="mt-1 text-xs text-slate-500">{formatDate(article.publishedAt)}</p>
                       </li>
                     ))}
                   </ul>
