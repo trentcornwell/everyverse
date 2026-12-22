@@ -115,3 +115,14 @@ pre { max-width: 100%; overflow-x: auto; }
   details > summary { display: flex; align-items: center; }
   main section { scroll-margin-top: 88px; }
 }
+
+@media (min-width: 1024px) {
+  header nav { gap: 0.25rem !important; }
+  header nav a, header nav button { white-space: nowrap; }
+  header form { width: 11rem !important; }
+}
+
+
+
+
+
