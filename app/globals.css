@@ -104,3 +104,14 @@ pre { max-width: 100%; overflow-x: auto; }
 }
 @media (max-width: 430px) { main .grid { gap: 0.875rem; } }
 .dark { --color-ink-muted: 205 208 216; --color-ink-faint: 175 182 196; }
+
+@media (max-width: 767px) {
+  button { min-width: 48px; }
+  main div:has(> button[aria-pressed]) { flex-wrap: nowrap !important; overflow-x: auto; padding-bottom: 0.5rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  main div:has(> button[aria-pressed]) > button { flex: none; }
+  iframe[src*="youtube"], iframe[src*="youtu.be"] { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+  audio { width: 100%; min-height: 48px; }
+  .prose a { padding-block: 0.3rem; }
+  details > summary { display: flex; align-items: center; }
+  main section { scroll-margin-top: 88px; }
+}
