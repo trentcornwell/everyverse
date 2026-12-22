@@ -2,9 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-ink: 58 60 63;
+  --color-ink-muted: 71 85 105;
+  --color-ink-faint: 148 163 184;
+  --color-canvas: 255 255 255;
+  --color-canvas-panel: 245 245 245;
+  --color-canvas-elevated: 255 255 255;
+  --color-canvas-border: 220 220 220;
+  --color-accent: 122 17 22;
+  --color-accent-hover: 148 27 34;
+  --color-gold: 202 166 61;
+  --color-gold-hover: 184 148 46;
+}
+
+.dark {
+  --color-ink: 232 230 225;
+  --color-ink-muted: 186 190 198;
+  --color-ink-faint: 148 155 166;
+  --color-canvas: 18 18 20;
+  --color-canvas-panel: 28 28 31;
+  --color-canvas-elevated: 33 33 37;
+  --color-canvas-border: 58 58 64;
+  --color-accent: 217 119 127;
+  --color-accent-hover: 229 138 145;
+  --color-gold: 216 184 106;
+  --color-gold-hover: 228 198 128;
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -13,4 +46,31 @@ body {
 
 ::selection {
   @apply bg-accent/30;
+}
+
+/* Slate utility text used across pages, lightened in dark mode. */
+.dark .text-slate-400,
+.dark .text-slate-500 {
+  color: rgb(168 175 186);
+}
+
+.dark .text-slate-600,
+.dark .text-slate-700 {
+  color: rgb(198 203 211);
+}
+
+.dark .text-slate-900 {
+  color: rgb(var(--color-ink));
+}
+
+.dark .bg-white {
+  background-color: rgb(var(--color-canvas-elevated));
+}
+
+.dark .prose {
+  --tw-prose-body: rgb(209 213 219);
+  --tw-prose-headings: rgb(var(--color-ink));
+  --tw-prose-links: rgb(var(--color-accent));
+  --tw-prose-bold: rgb(var(--color-ink));
+  --tw-prose-quotes: rgb(209 213 219);
 }
