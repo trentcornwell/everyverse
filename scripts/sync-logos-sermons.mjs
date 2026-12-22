@@ -147,6 +147,10 @@ function mapSermon(raw, seriesCoverImageUrl, trims) {
     speaker: raw.speaker?.speakerName,
     notesHtml: notesHtml || undefined,
     notesText: notesText || undefined,
+    sermonCoverImageUrl:
+      raw.assets?.cover?.isCustom
+        ? raw.assets.cover.small?.url ?? raw.assets.cover.url ?? undefined
+        : undefined,
     seriesCoverImageUrl,
     book,
     chapter,
