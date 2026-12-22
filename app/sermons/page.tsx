@@ -4,7 +4,7 @@ import SermonArchive from "@/components/SermonArchive";
 
 export const metadata: Metadata = {
   title: "Sermons — EveryVerse.online",
-  description: "Every sermon from Vision Baptist Church, organized by book of the Bible.",
+  description: "Search every sermon from Vision Baptist Church by passage, series, topic, or date.", openGraph: { title: "Sermons — EveryVerse.online", description: "Search sermons by passage, series, topic, or date.", type: "website" }, twitter: { card: "summary_large_image", title: "Sermons — EveryVerse.online", description: "Search sermons by passage, series, topic, or date." },
 };
 
 export default function SermonsPage() {
