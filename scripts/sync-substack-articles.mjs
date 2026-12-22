@@ -45,7 +45,15 @@ function parseFeedItems(xml) {
 }
 
 async function main() {
-  const res = await fetch(FEED_URL);
+  const res = await fetch(FEED_URL, {
+    headers: {
+      // Substack returns 403 to GitHub Actions runners with the default
+      // Node fetch user agent. Present as a normal browser instead.
+      "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  Accept: "application/rss+xml, application/xml, text/xml, */*",
+    },
+  });
   if (!res.ok) {
     throw new Error(`Request failed (${res.status}): ${FEED_URL}`);
   }
