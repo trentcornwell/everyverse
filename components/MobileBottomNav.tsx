@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import SearchBar from "./SearchBar";
+import InstallApp from "./InstallApp";
 
 const LINKS = [
   { href: "/", label: "Home", icon: "⌂", match: (p: string) => p === "/" },
@@ -39,5 +40,4 @@ export default function MobileBottomNav() {
       </nav>
     </>
   );
-}}
-import InstallApp from "./InstallApp";
+}
