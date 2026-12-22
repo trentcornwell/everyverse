@@ -142,25 +142,17 @@ export default async function HomePage() {
                 <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gold">
                   The Word from a Friend
                 </p>
-                <div className="mt-4 space-y-3">
-                  {articles.map((article) => (
-                    <a
-                      key={article.url}
-                      href={article.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block rounded-lg border border-canvas-border bg-canvas-elevated p-4 transition hover:border-accent/50"
-                    >
-                      {article.imageUrl && (
-                        <img src={article.imageUrl} alt="" className="mb-3 aspect-video w-full rounded-md object-cover" />
-                      )}
-                      <p className="line-clamp-2 font-serif font-semibold text-ink">{article.title}</p>
-                      <p className="mt-1 text-xs text-slate-500">{formatDate(article.publishedAt)}</p>
-                      {article.excerpt && (
-                        <p className="mt-2 line-clamp-3 text-sm text-slate-600">{article.excerpt}</p>
-                      )}
-                    </a>
-                  ))}
+                <div className="mt-4 rounded-lg border border-canvas-border bg-canvas-elevated p-4">
+                  <ul className="divide-y divide-canvas-border">
+                    {articles.map((article) => (
+                      <li key={article.url} className="py-3 first:pt-0 last:pb-0">
+                        <a href={article.url} target="_blank" rel="noopener noreferrer" className="font-serif font-semibold text-ink hover:text-accent">
+                          {article.title}
+                        </a>
+                        <p className="mt-1 text-xs text-slate-500">{formatDate(article.publishedAt)}</p>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             )}
