@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 
+// Colors are CSS variables (see app/globals.css) so the dark-mode
+// toggle can re-theme the whole site by flipping one class.
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,22 +11,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#3a3c3f", // primary text — warm charcoal, not pure black
+        ink: {
+          DEFAULT: "rgb(var(--color-ink) / <alpha-value>)",
+          muted: "rgb(var(--color-ink-muted) / <alpha-value>)",
+          faint: "rgb(var(--color-ink-faint) / <alpha-value>)",
+        },
         canvas: {
-          DEFAULT: "#ffffff", // base app background
-          panel: "#f5f5f5", // header / secondary sections
-          elevated: "#ffffff", // cards (distinguished by border, not fill)
-          border: "#dcdcdc",
+          DEFAULT: "rgb(var(--color-canvas) / <alpha-value>)",
+          panel: "rgb(var(--color-canvas-panel) / <alpha-value>)",
+          elevated: "rgb(var(--color-canvas-elevated) / <alpha-value>)",
+          border: "rgb(var(--color-canvas-border) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "#7a1116",
-          hover: "#5c0d10",
-          soft: "rgba(122, 17, 22, 0.1)",
+          DEFAULT: "rgb(var(--color-accent) / <alpha-value>)",
+          hover: "rgb(var(--color-accent-hover) / <alpha-value>)",
+          soft: "rgb(var(--color-accent) / 0.1)",
         },
         gold: {
-          DEFAULT: "#caa63d",
-          hover: "#b3902f",
-          soft: "rgba(202, 166, 61, 0.12)",
+          DEFAULT: "rgb(var(--color-gold) / <alpha-value>)",
+          hover: "rgb(var(--color-gold-hover) / <alpha-value>)",
+          soft: "rgb(var(--color-gold) / 0.12)",
         },
       },
       fontFamily: {
