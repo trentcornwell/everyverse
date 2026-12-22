@@ -58,6 +58,7 @@ export default function TopNav() {
           >
             Foundations
           </a>
+          <InstallApp />
         </nav>
 
         <div className="ml-auto hidden lg:block">
@@ -127,9 +128,11 @@ export default function TopNav() {
             >
               Foundations
             </a>
+            <InstallApp />
           </nav>
         </div>
       )}
     </header>
   );
 }
+import InstallApp from "./InstallApp";
