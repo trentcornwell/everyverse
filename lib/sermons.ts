@@ -411,10 +411,10 @@ function extractMainPoints(sermon: Sermon, lines: string[]): string[] {
 
 function joinMainPoints(points: string[]): string {
   const cleaned = points.map((point) => {
-    const withoutTerminal = point.replace(/[?.!]+$/, "").trim();
-    return /^(who|what|when|where|why|how)\b/i.test(withoutTerminal)
-      ? withoutTerminal.charAt(0).toLowerCase() + withoutTerminal.slice(1)
-      : withoutTerminal;
+    return toOutlineClause(point);
+     
+       
+       
   });
   if (cleaned.length <= 1) return cleaned[0] ?? "";
   if (cleaned.length === 2) return `${cleaned[0]} and ${cleaned[1]}`;
@@ -461,4 +461,121 @@ export function getSermonOverview(sermon: Sermon): string | undefined {
         )
     );
   return shortenOverview(meaningful.join(" ") || fallback);
+}
+
+// Outline main points are usually title-case questions ("Who Is the
+// Redeemer?"). Embedded after "The outline traces", they read better as
+// noun clauses ("who the Redeemer is"), so undo the question inversion
+// and sentence-case function words, preserving proper/divine names.
+const CLAUSE_LOWERCASE_WORDS = new Set([
+  "the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "but",
+  "with", "from", "by", "at", "as", "is", "are", "was", "were", "be",
+  "been", "it", "its", "us", "them", "they", "we", "you", "she", "her",
+  "this", "that", "these", "those", "not", "no", "do", "does", "did",
+  "have", "has", "had", "will", "would", "can", "could", "should",
+  "must", "may", "might", "into", "through", "over", "under", "before",
+  "after", "about", "against", "between", "our", "your", "their", "my",
+  "me",
+]);
+
+function clauseWords(words: string[]): string {
+  return words
+    .map((word) =>
+      CLAUSE_LOWERCASE_WORDS.has(word.toLowerCase())
+        ? word.toLowerCase()
+        : word
+    )
+    .join(" ");
+}
+
+function thirdPersonVerb(rawVerb: string): string {
+  const verb = rawVerb.toLowerCase();
+  if (verb === "have") return "has";
+  if (/(s|x|z|ch|sh)$/.test(verb)) return `${verb}es`;
+  if (/[^aeiou]y$/.test(verb)) return `${verb.slice(0, -1)}ies`;
+  return `${verb}s`;
+}
+
+function pastTenseVerb(rawVerb: string): string {
+  const verb = rawVerb.toLowerCase();
+  const irregular: Record<string, string> = {
+    bear: "bore", become: "became", begin: "began", break: "broke",
+    bring: "brought", buy: "bought", choose: "chose", come: "came",
+    cost: "cost", cut: "cut", do: "did", fall: "fell", find: "found",
+    forgive: "forgave", give: "gave", grow: "grew", have: "had",
+    hold: "held", keep: "kept", know: "knew", lead: "led", let: "let",
+    make: "made", meet: "met", overcome: "overcame", pay: "paid",
+    put: "put", rise: "rose", say: "said", see: "saw", seek: "sought",
+    send: "sent", set: "set", show: "showed", speak: "spoke",
+    take: "took", teach: "taught", tell: "told", write: "wrote",
+  };
+  if (irregular[verb]) return irregular[verb];
+  if (/e$/.test(verb)) return `${verb}d`;
+  if (/[^aeiou]y$/.test(verb)) return `${verb.slice(0, -1)}ied`;
+  return `${verb}ed`;
+}
+
+function splitSubject(words: string[]): {
+  subject: string[];
+  verb?: string;
+  rest: string[];
+} {
+  const subjectLength = ["the", "a", "an", "this", "that"].includes(
+    words[0]?.toLowerCase() ?? ""
+  )
+    ? 2
+    : 1;
+  return {
+    subject: words.slice(0, subjectLength),
+    verb: words[subjectLength],
+    rest: words.slice(subjectLength + 1),
+  };
+}
+
+function toOutlineClause(point: string): string {
+  const words = point.replace(/[?.!]+$/, "").trim().split(/\s+/);
+  const wh = words[0]?.toLowerCase() ?? "";
+  if (!["who", "what", "when", "where", "why", "how"].includes(wh)) {
+    return clauseWords(words);
+  }
+  const aux = words[1]?.toLowerCase() ?? "";
+  // "Who Is the Redeemer" -> "who the Redeemer is"
+  if (["is", "are", "was", "were", "am"].includes(aux) && words.length > 2) {
+    return `${wh} ${clauseWords(words.slice(2))} ${aux}`;
+  }
+  // "Who Does He Redeem" -> "who He redeems";
+  // "What Did It Cost" -> "what it cost"
+  if (["does", "do", "did"].includes(aux) && words.length > 3) {
+    const { subject, verb, rest } = splitSubject(words.slice(2));
+    if (verb) {
+      const conjugated =
+        aux === "did"
+          ? pastTenseVerb(verb)
+          : aux === "does"
+            ? thirdPersonVerb(verb)
+            : verb.toLowerCase();
+      return [wh, clauseWords(subject), conjugated, clauseWords(rest)]
+        .filter(Boolean)
+        .join(" ");
+    }
+  }
+  // "How Can God Save" -> "how God can save"
+  if (
+    ["can", "could", "will", "would", "should", "must"].includes(aux) &&
+    words.length > 3
+  ) {
+    const { subject, verb, rest } = splitSubject(words.slice(2));
+    if (verb) {
+      return [
+        wh,
+        clauseWords(subject),
+        aux,
+        verb.toLowerCase(),
+        clauseWords(rest),
+      ]
+        .filter(Boolean)
+        .join(" ");
+    }
+  }
+  return clauseWords([wh, ...words.slice(1)]);
 }
