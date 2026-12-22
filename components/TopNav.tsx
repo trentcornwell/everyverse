@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import SearchBar from "./SearchBar";
+import { ThemeToggle } from "./ClientBits";
 
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/bible", label: "Bible" },
   { href: "/sermons", label: "Sermons" },
+  { href: "/reading-plan", label: "Reading Plan" },
 ];
 
 export default function TopNav() {
@@ -22,20 +24,24 @@ export default function TopNav() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-canvas-border bg-canvas/95 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center gap-6 px-6 py-4">
-        <Link href="/" className="flex items-baseline gap-1.5">
+      <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3 sm:px-6">
+        <Link
+          href="/"
+          className="flex min-h-[44px] items-center gap-1.5"
+          aria-label="EveryVerse.online home"
+        >
           <span className="font-display text-lg uppercase tracking-wide text-ink">
             EveryVerse
           </span>
           <span className="text-xs text-slate-500">.online</span>
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex">
+        <nav className="ml-2 hidden items-center gap-1 lg:flex" aria-label="Main">
           {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium ${
+              className={`inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium ${
                 isActive(link.href)
                   ? "text-accent"
                   : "text-slate-700 hover:text-ink"
@@ -48,28 +54,33 @@ export default function TopNav() {
             href="https://baptistfoundations.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-green-600 hover:text-green-700"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-green-700 hover:text-green-800"
           >
             Foundations
           </a>
         </nav>
 
-        <div className="ml-auto hidden w-64 lg:block">
+        <div className="ml-auto hidden lg:block">
           <SearchBar />
+        </div>
+        <div className="ml-auto lg:ml-0">
+          <ThemeToggle />
         </div>
 
         <button
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
-          className="ml-auto rounded p-1.5 text-slate-600 hover:bg-canvas-panel hover:text-ink lg:hidden"
+          aria-expanded={menuOpen}
+          className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg text-slate-600 hover:bg-canvas-panel hover:text-ink lg:hidden"
         >
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth={2}
-            className="h-5 w-5"
+            className="h-6 w-6"
+            aria-hidden="true"
           >
             {menuOpen ? (
               <>
@@ -88,20 +99,20 @@ export default function TopNav() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-canvas-border px-6 py-4 lg:hidden">
-          <div className="mb-4">
+        <div className="border-t border-canvas-border px-4 py-4 lg:hidden">
+          <div className="mb-3">
             <SearchBar />
           </div>
-          <nav className="flex flex-col gap-3">
+          <nav className="flex flex-col" aria-label="Mobile">
             {LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`text-sm font-medium ${
+                className={`flex min-h-[52px] items-center rounded-lg px-3 text-base font-medium ${
                   isActive(link.href)
-                    ? "text-accent"
-                    : "text-slate-700 hover:text-ink"
+                    ? "bg-canvas-panel text-accent"
+                    : "text-slate-700 hover:bg-canvas-panel hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -112,7 +123,7 @@ export default function TopNav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="text-sm font-medium text-green-600 hover:text-green-700"
+              className="flex min-h-[52px] items-center rounded-lg px-3 text-base font-medium text-green-700 hover:bg-canvas-panel"
             >
               Foundations
             </a>
