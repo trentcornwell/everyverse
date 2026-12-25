@@ -1,8 +1,16 @@
 {
   "source": "youtube",
   "channelId": "UCODWmDl_U6I_XQbSKwOZzyw",
-  "syncedAt": "2026-12-24T16:59:50.621Z",
+  "syncedAt": "2026-12-25T17:01:26.553Z",
   "sermons": [
+    {
+      "id": "peU_WDBqWww",
+      "title": "Christmas Eve Service 2026",
+      "description": "",
+      "publishedAt": "2026-12-25T12:04:43Z",
+      "durationSeconds": 3537,
+      "url": "https://www.youtube.com/watch?v=peU_WDBqWww"
+    },
     {
       "id": "9Us5m4PeW1Y",
       "title": "Good News Christmas Play",
