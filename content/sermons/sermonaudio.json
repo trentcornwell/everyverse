@@ -1,8 +1,44 @@
 {
   "source": "sermonaudio",
   "broadcasterID": "visionbaptist",
-  "syncedAt": "2026-12-27T16:58:56.642Z",
+  "syncedAt": "2026-12-28T20:50:15.532Z",
   "sermons": [
+    {
+      "id": "1228261258586873",
+      "title": "I Feel Guilty",
+      "description": "2 Corinthians 7:9-10",
+      "publishedAt": "2026-12-27",
+      "durationSeconds": 2561,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=1228261258586873",
+      "speaker": "Beau Carpenter",
+      "book": "2 Corinthians",
+      "chapter": 7,
+      "serviceType": "Sunday PM"
+    },
+    {
+      "id": "1228261253552247",
+      "title": "Behold! I Make All Things New",
+      "description": "Revelation 21:1-5",
+      "publishedAt": "2026-12-27",
+      "durationSeconds": 1800,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=1228261253552247",
+      "speaker": "John Pearson",
+      "book": "Revelation",
+      "chapter": 21,
+      "serviceType": "Sunday AM"
+    },
+    {
+      "id": "1228261250575211",
+      "title": "Letter to Herod",
+      "description": "Luke 2:1-14",
+      "publishedAt": "2026-12-24",
+      "durationSeconds": 1349,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=1228261250575211",
+      "speaker": "Trent Cornwell",
+      "book": "Luke",
+      "chapter": 2,
+      "serviceType": "Wednesday"
+    },
     {
       "id": "1222261443425738",
       "title": "Fulness of Time - Christmas",
