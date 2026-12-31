@@ -1,8 +1,20 @@
 {
   "source": "sermonaudio",
   "broadcasterID": "visionbaptist",
-  "syncedAt": "2026-12-28T20:50:15.532Z",
+  "syncedAt": "2026-12-31T17:55:09.980Z",
   "sermons": [
+    {
+      "id": "1231261533593360",
+      "title": "A Praying People",
+      "description": "1 Samuel 12:23",
+      "publishedAt": "2026-12-30",
+      "durationSeconds": 1348,
+      "url": "https://www.sermonaudio.com/sermoninfo.asp?SID=1231261533593360",
+      "speaker": "Trent Cornwell",
+      "book": "1 Samuel",
+      "chapter": 12,
+      "serviceType": "Wednesday"
+    },
     {
       "id": "1228261258586873",
       "title": "I Feel Guilty",
